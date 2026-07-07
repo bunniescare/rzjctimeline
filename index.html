@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人在九重 · 故事時間線</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --deep-red: #5C1010;
+  --crimson: #9B2335;
+  --gold: #C9A456;
+  --pale-gold: #D4A574;
+  --dark-gold: #8B6914;
+  --cream: #FDF8F2;
+  --ivory: #F5EDE2;
+  --white: #FFFBF7;
+  --text: #1C1C1C;
+  --text-light: #4A3728;
+  --text-muted: #8C7B6E;
+  --shadow: 0 4px 24px rgba(92,16,16,0.12);
+  --shadow-lg: 0 12px 48px rgba(92,16,16,0.18);
+  --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* emotion colors */
+  --love: #C41E3A;
+  --power: #C9A456;
+  --grief: #4A4A53;
+  --hatred: #4A0000;
+  --death: #1A1A1A;
+  --rebirth: #D4A030;
+  --betrayal: #6B2020;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Noto Serif TC', 'SimSun', 'STSong', 'Songti SC', serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  background: linear-gradient(rgba(60,10,10,0.55), rgba(30,5,5,0.7)), url('8f795910da4ee2a0cff6208c4ead684d27ce558a13542-z44mAS_fw658webp.webp');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 4rem 2rem;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(201,164,86,0.04) 2px, rgba(201,164,86,0.04) 4px);
+  pointer-events: none;
+}
+.hero-frame {
+  position: absolute;
+  top: 1.5rem; left: 1.5rem; right: 1.5rem; bottom: 1.5rem;
+  border: 2px solid var(--gold);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.hero-frame-inner {
+  position: absolute;
+  top: 2rem; left: 2rem; right: 2rem; bottom: 2rem;
+  border: 0.5px solid rgba(201,164,86,0.3);
+  pointer-events: none;
+}
+.hero-top-bar {
+  width: 120px; height: 3px;
+  background: var(--gold);
+  margin-bottom: 2rem;
+  animation: heroFadeIn 1s ease-out;
+}
+.hero h1 {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: 0.3em;
+  animation: heroFadeIn 1s ease-out 0.2s both;
+}
+.hero .subtitle {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: var(--gold);
+  letter-spacing: 0.25em;
+  margin-top: 0.8rem;
+  font-weight: 300;
+  animation: heroFadeIn 1s ease-out 0.4s both;
+}
+.hero .author {
+  font-size: 0.95rem;
+  color: var(--pale-gold);
+  margin-top: 2rem;
+  letter-spacing: 0.15em;
+  font-weight: 300;
+  animation: heroFadeIn 1s ease-out 0.6s both;
+}
+.hero .quote-line {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.55);
+  font-style: italic;
+  margin-top: 1.5rem;
+  line-height: 1.8;
+  max-width: 540px;
+  animation: heroFadeIn 1s ease-out 0.8s both;
+}
+.hero-bottom-bar {
+  width: 120px; height: 3px;
+  background: var(--gold);
+  margin-top: 2.5rem;
+  opacity: 0.5;
+  animation: heroFadeIn 1s ease-out 1s both;
+}
+.hero-scroll-hint {
+  position: absolute; bottom: 2.5rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+  animation: floatDown 2.5s ease-in-out infinite;
+  cursor: pointer;
+}
+.hero-scroll-hint span {
+  font-size: 0.7rem; color: var(--pale-gold); letter-spacing: 0.2em;
+}
+.hero-scroll-hint .arrow-line {
+  width: 1px; height: 2rem; background: linear-gradient(to bottom, var(--gold), transparent);
+}
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes floatDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+/* ─── FLOATING LEAVES ─── */
+.leaves-container {
+  position: fixed; inset: 0; pointer-events: none; z-index: 49;
+}
+.leaf {
+  position: absolute;
+  width: 24px; height: 24px;
+  background: radial-gradient(ellipse at 30% 30%, var(--crimson), var(--deep-red));
+  border-radius: 50% 0 50% 0;
+  opacity: 0;
+  animation: leafFall linear infinite;
+}
+@keyframes leafFall {
+  0% { opacity: 0; transform: translateY(-10vh) rotate(0deg) scale(0.5); }
+  5% { opacity: 0.35; }
+  90% { opacity: 0.25; }
+  100% { opacity: 0; transform: translateY(105vh) rotate(720deg) scale(1); }
+}
+
+/* ─── SNOWFLAKES ─── */
+.snowflakes-container {
+  position: fixed; inset: 0; pointer-events: none; z-index: 50;
+}
+.snowflake {
+  position: absolute; top: -40px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0;
+  animation: snowFall linear infinite;
+  box-shadow: 0 0 4px rgba(255,255,255,0.6), 0 0 8px rgba(255,255,255,0.3);
+}
+@keyframes snowFall {
+  0% { opacity: 0; transform: translateY(-10vh) translateX(0) rotate(0deg); }
+  5% { opacity: 0.85; }
+  50% { transform: translateY(50vh) translateX(40px) rotate(180deg); }
+  90% { opacity: 0.5; }
+  100% { opacity: 0; transform: translateY(105vh) translateX(-30px) rotate(360deg); }
+}
+
+/* ─── MAIN CONTENT ─── */
+.main-wrap {
+  position: relative; z-index: 1;
+  background: linear-gradient(to bottom, var(--cream) 0%, var(--ivory) 30%, var(--cream) 100%);
+}
+
+/* ─── SECTION HEADER ─── */
+.section-header {
+  text-align: center; padding: 5rem 2rem 3rem;
+}
+.section-header .charm {
+  display: inline-block;
+  width: 3rem; height: 1px; background: var(--gold);
+  vertical-align: middle; margin: 0 0.8rem;
+}
+.section-header h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  color: var(--deep-red);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+.section-header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-top: 0.6rem;
+  letter-spacing: 0.1em;
+}
+
+/* ─── LEGEND ─── */
+.legend {
+  display: flex; justify-content: center; gap: 2.5rem;
+  padding: 0 2rem 2rem;
+  flex-wrap: wrap;
+}
+.legend-item {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.85rem; color: var(--text-light);
+}
+.legend-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+}
+.legend-dot.love { background: var(--love); }
+.legend-dot.power { background: var(--power); }
+.legend-dot.hatred { background: var(--hatred); }
+.legend-dot.betrayal { background: var(--betrayal); }
+.legend-dot.grief { background: var(--grief); }
+.legend-dot.death { background: var(--death); }
+.legend-dot.rebirth { background: var(--rebirth); }
+
+/* ─── TIMELINE WRAPPER ─── */
+.timeline-outer {
+  position: relative;
+  max-width: 1400px; margin: 0 auto;
+  padding: 0 3rem 6rem;
+}
+
+/* ─── NAV ARROWS ─── */
+.timeline-nav-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px;
+  border-radius: 50%; border: 1px solid var(--pale-gold);
+  background: var(--white); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; color: var(--dark-gold);
+  transition: var(--transition);
+  box-shadow: var(--shadow); z-index: 10;
+}
+.timeline-nav-btn:hover { background: var(--deep-red); color: var(--gold); border-color: var(--deep-red); }
+.timeline-nav-btn.prev { left: 0.5rem; }
+.timeline-nav-btn.next { right: 0.5rem; }
+
+/* ─── HORIZONTAL SCROLL AREA ─── */
+.timeline-scroll {
+  display: flex; gap: 0;
+  overflow-x: auto;
+  padding: 3rem 0 2rem;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pale-gold) var(--ivory);
+  -webkit-overflow-scrolling: touch;
+}
+.timeline-scroll::-webkit-scrollbar { height: 6px; }
+.timeline-scroll::-webkit-scrollbar-track { background: var(--ivory); border-radius: 3px; }
+.timeline-scroll::-webkit-scrollbar-thumb { background: var(--pale-gold); border-radius: 3px; }
+
+.timeline-track {
+  position: relative;
+  display: flex; align-items: flex-start;
+  min-width: max-content;
+}
+
+/* ─── THE CENTRAL LINE ─── */
+.timeline-gold-line {
+  position: absolute;
+  top: 50%; left: 0; right: 0; height: 2px;
+  background: linear-gradient(to right, transparent 0%, var(--gold) 5%, var(--gold) 95%, transparent 100%);
+  transform: translateY(-50%);
+  z-index: 0;
+}
+
+/* ─── EVENT NODE ─── */
+.event-group {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+  min-width: 200px; max-width: 240px;
+  padding: 0 1.2rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.event-group:hover { transform: translateY(-4px); }
+.event-group:nth-child(odd) .event-label { order: -1; }
+.event-group:nth-child(even) { flex-direction: column-reverse; }
+
+.event-dot-wrap {
+  position: relative;
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 1.5rem 0;
+  flex-shrink: 0;
+}
+.event-dot-outer {
+  position: absolute;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  animation: pulseDot 3s ease-in-out infinite;
+}
+.event-dot-outer.love { border-color: var(--love); }
+.event-dot-outer.power { border-color: var(--power); }
+.event-dot-outer.hatred { border-color: var(--hatred); }
+.event-dot-outer.betrayal { border-color: var(--betrayal); }
+.event-dot-outer.grief { border-color: var(--grief); }
+.event-dot-outer.death { border-color: var(--death); }
+.event-dot-outer.rebirth { border-color: var(--rebirth); }
+.event-dot-inner {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--crimson);
+  transition: var(--transition);
+}
+.event-dot-inner.love { background: var(--love); }
+.event-dot-inner.power { background: var(--power); }
+.event-dot-inner.hatred { background: var(--hatred); }
+.event-dot-inner.betrayal { background: var(--betrayal); }
+.event-dot-inner.grief { background: var(--grief); }
+.event-dot-inner.death { background: var(--death); }
+.event-dot-inner.rebirth { background: var(--rebirth); }
+.event-group:hover .event-dot-inner {
+  background: var(--gold);
+  box-shadow: 0 0 16px rgba(201,164,86,0.6);
+  transform: scale(1.4);
+}
+.event-group.active .event-dot-inner {
+  background: var(--gold);
+  box-shadow: 0 0 20px rgba(201,164,86,0.8);
+  transform: scale(1.6);
+}
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.15); opacity: 0.8; }
+}
+
+.event-label { text-align: center; transition: var(--transition); }
+.event-year {
+  font-size: 0.75rem; color: var(--gold); letter-spacing: 0.15em;
+  font-weight: 600; margin-bottom: 0.2rem;
+}
+.event-title {
+  font-size: 1.05rem; color: var(--deep-red); font-weight: 700;
+  letter-spacing: 0.05em; line-height: 1.3;
+}
+
+/* ─── DETAIL OVERLAY ─── */
+.detail-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(30,10,10,0.78);
+  backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+.detail-overlay.open {
+  opacity: 1; pointer-events: auto;
+}
+.detail-panel {
+  background: var(--white);
+  max-width: 640px; width: 90%; max-height: 85vh;
+  border-radius: 3px;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(24px);
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-top: 4px solid var(--deep-red);
+}
+.detail-overlay.open .detail-panel { transform: translateY(0); }
+.detail-head {
+  padding: 2rem 2.5rem 0;
+  position: sticky; top: 0; background: var(--white); z-index: 2;
+}
+.detail-year-text {
+  font-size: 0.8rem; color: var(--gold); letter-spacing: 0.2em; font-weight: 600;
+}
+.detail-title-text {
+  font-size: 1.6rem; color: var(--deep-red); font-weight: 700;
+  margin-top: 0.3rem; letter-spacing: 0.08em;
+}
+.detail-tag-badge {
+  display: inline-block;
+  font-size: 0.7rem; padding: 0.2em 0.8em;
+  border: 1px solid var(--gold); color: var(--dark-gold);
+  letter-spacing: 0.15em; margin-top: 0.6rem;
+}
+.detail-body { padding: 1.5rem 2.5rem 2.5rem; }
+.excerpt-label {
+  font-size: 0.75rem; color: var(--gold); letter-spacing: 0.2em;
+  margin-bottom: 0.6rem; font-weight: 600;
+}
+.excerpt-block {
+  font-size: 1rem; color: var(--text-light); line-height: 2;
+  padding: 1.2rem 1.5rem;
+  background: var(--ivory);
+  border-left: 3px solid var(--crimson);
+  font-style: italic;
+  margin-bottom: 1.2rem;
+}
+.analysis-note {
+  font-size: 0.9rem; color: var(--text-muted); line-height: 1.8;
+}
+.detail-close-btn {
+  position: absolute; top: 1.2rem; right: 1.5rem;
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--text-muted); border-radius: 50%;
+  background: transparent; cursor: pointer;
+  font-size: 1rem; color: var(--text-muted);
+  transition: var(--transition); z-index: 3;
+}
+.detail-close-btn:hover { border-color: var(--crimson); color: var(--crimson); }
+
+/* ─── MUSIC TOGGLE ─── */
+.music-toggle {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  background: rgba(92,16,16,0.85);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; color: var(--gold);
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.music-toggle:hover {
+  background: var(--deep-red);
+  transform: scale(1.08);
+}
+.music-toggle.playing {
+  border-color: var(--gold);
+  color: var(--gold);
+  animation: musicPulse 2s ease-in-out infinite;
+}
+.music-toggle.paused {
+  border-color: rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.4);
+  animation: none;
+}
+@keyframes musicPulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+  50% { box-shadow: 0 4px 32px rgba(201,164,86,0.4); }
+}
+
+/* ─── WELCOME MODAL ─── */
+.welcome-overlay {
+  position: fixed; inset: 0; z-index: 300;
+  background: rgba(30,10,10,0.82);
+  backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 1; pointer-events: auto;
+  transition: opacity 0.5s ease;
+}
+.welcome-overlay.hidden {
+  opacity: 0; pointer-events: none;
+}
+.welcome-card {
+  background: var(--white);
+  max-width: 440px; width: 88%;
+  border-radius: 3px;
+  padding: 2.5rem 2.2rem 2rem;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  border-top: 4px solid var(--deep-red);
+  transform: translateY(0);
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.welcome-overlay.hidden .welcome-card { transform: translateY(24px); }
+.welcome-card .welcome-icon {
+  font-size: 2rem; margin-bottom: 0.8rem;
+}
+.welcome-card h3 {
+  font-size: 1.4rem; color: var(--deep-red); font-weight: 700;
+  letter-spacing: 0.12em; margin-bottom: 1rem;
+}
+.welcome-card .welcome-tips {
+  text-align: left;
+  font-size: 0.9rem; color: var(--text-light); line-height: 2;
+  padding: 1rem 1.2rem;
+  background: var(--ivory);
+  border-radius: 2px;
+  margin-bottom: 1.5rem;
+}
+.welcome-card .welcome-tips span {
+  display: block; padding-left: 0.4rem;
+}
+.welcome-card .welcome-btn {
+  display: inline-block;
+  padding: 0.6rem 2.5rem;
+  background: var(--deep-red);
+  color: var(--white);
+  border: none; border-radius: 2px;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1rem; letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.welcome-card .welcome-btn:hover { background: var(--crimson); }
+
+/* ─── FOOTER ─── */
+.footer {
+  text-align: center; padding: 5rem 2rem 4rem;
+  background: var(--deep-red); color: var(--pale-gold);
+  position: relative; z-index: 1;
+  overflow: hidden;
+}
+.footer::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Cdefs%3E%3Cpattern id='cloud' x='0' y='0' width='200' height='100' patternUnits='userSpaceOnUse'%3E%3Cpath d='M60 40c-15 0-25-10-25-20s10-18 20-18c2 0 4 0 6 1 5-8 14-12 22-10 8-10 22-12 32-4 8 6 12 16 10 26 12 2 20 12 20 24 0 10-7 18-16 21H60z' fill='none' stroke='%23C9A456' stroke-width='1.2' opacity='0.25'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='400' height='200' fill='url(%23cloud)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 400px 200px;
+  opacity: 0.4;
+  pointer-events: none;
+}
+.footer::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  opacity: 0.6;
+}
+.footer .final-quote {
+  font-size: 1.2rem; font-style: italic; color: var(--gold);
+  line-height: 1.8; max-width: 500px; margin: 0 auto 2rem;
+}
+.footer .deerflow {
+  font-size: 0.75rem; color: rgba(255,255,255,0.35);
+}
+.footer .deerflow a {
+  color: rgba(255,255,255,0.5); text-decoration: none;
+  transition: color 0.3s;
+}
+.footer .deerflow a:hover { color: var(--gold); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .hero { min-height: 80vh; padding: 3rem 1.2rem; }
+  .hero-frame { top: 0.8rem; left: 0.8rem; right: 0.8rem; bottom: 0.8rem; }
+  .hero-frame-inner { top: 1.2rem; left: 1.2rem; right: 1.2rem; bottom: 1.2rem; }
+  .hero h1 { font-size: 2.2rem; letter-spacing: 0.2em; }
+
+  .timeline-scroll { flex-direction: column; overflow-x: visible; padding: 1rem 0; }
+  .timeline-track { flex-direction: column; align-items: stretch; min-width: unset; }
+  .timeline-gold-line {
+    top: 0; bottom: 0; left: 30px; right: auto;
+    width: 2px; height: 100%;
+    background: linear-gradient(to bottom, transparent 0%, var(--gold) 5%, var(--gold) 95%, transparent 100%);
+    transform: none;
+  }
+  .event-group {
+    flex-direction: row !important; align-items: center;
+    min-width: unset; max-width: unset;
+    padding: 0.8rem 0 0.8rem 3rem;
+    text-align: left;
+  }
+  .event-group:nth-child(even) { flex-direction: row !important; }
+  .event-dot-wrap { margin: 0; position: absolute; left: 20px; }
+  .event-label { text-align: left; order: unset !important; }
+  .event-label .event-year { font-size: 0.7rem; }
+  .event-label .event-title { font-size: 0.95rem; }
+  .timeline-nav-btn { display: none; }
+  .detail-panel { width: 94%; max-height: 80vh; }
+  .detail-head, .detail-body { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .legend { gap: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<audio id="bgm" src="HITA - 步步皆殇.mp3" loop preload="auto"></audio>
+
+<button class="music-toggle playing" id="musicBtn" onclick="toggleMusic()" title="音樂開關">&#9834;</button>
+
+<div class="welcome-overlay" id="welcomeOverlay">
+  <div class="welcome-card">
+    <div class="welcome-icon">&#127811;</div>
+    <h3>《人在九重》故事時間線</h3>
+    <div class="welcome-tips">
+      <span>&#8226; 左右拖動或點擊箭頭瀏覽時間線</span>
+      <span>&#8226; 點擊節點查看原文摘錄與分析</span>
+      <span>&#8226; 按 ← → 鍵切換事件，Esc 關閉詳情</span>
+      <span>&#8226; 右下角音符按鈕可開關背景音樂</span>
+    </div>
+    <button class="welcome-btn" onclick="closeWelcome()">開 始 閱 讀</button>
+  </div>
+</div>
+
+<div class="leaves-container" id="leaves" aria-hidden="true"></div>
+<div class="snowflakes-container" id="snowflakes" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="hero-frame"></div>
+  <div class="hero-frame-inner"></div>
+  <div class="hero-top-bar"></div>
+  <h1>人 在 九 重</h1>
+  <p class="subtitle">權力與情愛 · 師徒虐戀 · 江山如畫</p>
+  <p class="quote-line">「你若離去，我的世界也沒了光彩。<br>所以，這場遊戲，我會奉陪到底。」</p>
+  <p class="author">作者：白萱</p>
+  <div class="hero-bottom-bar"></div>
+  <div class="hero-scroll-hint" onclick="document.querySelector('.section-header').scrollIntoView({behavior:'smooth'})">
+    <span>展開時間線</span>
+    <div class="arrow-line"></div>
+  </div>
+</header>
+
+<div class="main-wrap">
+
+<div class="section-header">
+  <span class="charm"></span>
+  <h2>故 事 時 間 線</h2>
+  <p>從初遇到歸隱，橫跨十五年的愛恨糾纏</p>
+  <span class="charm"></span>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot love"></div> 愛戀</div>
+  <div class="legend-item"><div class="legend-dot power"></div> 權力</div>
+  <div class="legend-item"><div class="legend-dot betrayal"></div> 背叛</div>
+  <div class="legend-item"><div class="legend-dot death"></div> 死亡</div>
+  <div class="legend-item"><div class="legend-dot grief"></div> 悲慟</div>
+  <div class="legend-item"><div class="legend-dot rebirth"></div> 重生</div>
+</div>
+
+<div class="timeline-outer" id="timelineOuter">
+  <button class="timeline-nav-btn prev" onclick="scrollTimeline(-1)" aria-label="向前">&#10094;</button>
+  <div class="timeline-scroll" id="timelineScroll">
+    <div class="timeline-track" id="timelineTrack">
+      <div class="timeline-gold-line"></div>
+    </div>
+  </div>
+  <button class="timeline-nav-btn next" onclick="scrollTimeline(1)" aria-label="向後">&#10095;</button>
+</div>
+
+</div>
+
+<footer class="footer">
+  <p class="final-quote">「天下只應我愛，世間唯有君知。」</p>
+  <p class="deerflow">Created By <a href="https://deerflow.tech" target="_blank" rel="noopener">Deerflow</a></p>
+</footer>
+
+<div class="detail-overlay" id="detailOverlay" onclick="if(event.target===this)closeDetail()">
+  <div class="detail-panel" id="detailPanel">
+    <button class="detail-close-btn" onclick="closeDetail()" aria-label="關閉">&#10005;</button>
+    <div class="detail-head">
+      <div class="detail-year-text" id="detailYear"></div>
+      <div class="detail-title-text" id="detailTitle"></div>
+      <div class="detail-tag-badge" id="detailTag"></div>
+    </div>
+    <div class="detail-body">
+      <div class="excerpt-label">原文摘錄</div>
+      <div class="excerpt-block" id="detailExcerpt"></div>
+      <div class="analysis-note" id="detailNote"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var events = [
+    {
+      year:'五歲', title:'初見·拜師', tag:'愛戀', tagType:'love',
+      excerpt:'也是一個冬雪初晴的午後，美麗的少女帶著一個美麗的孩子，來拜見新任的太子少傅。一樣的梨渦溶溶，一樣的銀鈴嘻笑。他們走進來的時候，微黯的書房就像多了融融雪光，變得明亮起來。',
+      note:'這是聶琰人生中最重要的相遇。五歲的他仰頭看著那個英俊沈穩的青年——從此，這個人成為他的師傅、他的偶像、他一生無法割捨的執念。聶琰不肯叫謝太后「娘親」，卻一見面就粘上了聶震。命運的齒輪從此刻開始轉動。'
+    },
+    {
+      year:'七歲', title:'紅葉題字', tag:'愛戀', tagType:'love',
+      excerpt:'聶琰寫的是天高海闊，聶震寫的是江山如畫。想不到這就是兩人平生志氣。',
+      note:'紅葉是貫穿全書的靈魂意象。聶震在紅葉上教聶琰寫字，兩人一起留下無數墨跡。聶琰將每一片樹葉珍藏——「江山如畫」是聶震的雄心，「天高海闊」是聶琰的渴望。多年後回看，這兩句早已預言了他們一生的分歧與追尋。'
+    },
+    {
+      year:'十歲', title:'雪夜折梅', tag:'愛戀', tagType:'love',
+      excerpt:'「我想睡覺啊，可聞到梅花好香，心裡喜歡，想折給師傅也聞聞。」好爛的藉口。聶震啞然，嘴角卻忍不住微微彎起笑意。',
+      note:'小聶琰半夜冒雪為師傅送來一枝梅花，被發現後編了一個拙劣的藉口。聶震看穿卻不拆穿。那一夜聶琰在夢中說「最喜歡師傅了」，聶震徹夜難眠。第二天他在紅葉上寫下「青青子衿，悠悠我心」——全書中他第一次用文字回應聶琰的感情。'
+    },
+    {
+      year:'十二歲', title:'裂痕·裝瘋', tag:'背叛', tagType:'betrayal',
+      excerpt:'他無意中撞到了聶震和李崇奉的密會……原來如此，原來如此，原來如此！他對那個人推心置腹，依戀無比，那人卻和人密謀……那一天，聶琰透骨冰涼，在野地裡發呆一夜。',
+      note:'這是故事的關鍵轉折。聶琰發現了聶震的奪位野心，從此開始裝瘋賣傻。他故意表現得荒淫好色、不理朝政——那個純真的孩子死了，取而代之的是一個戴上面具的演員。這是兩個人關係中的第一次背叛：聶震的野心刺穿了聶琰的信任。'
+    },
+    {
+      year:'少年', title:'先帝駕崩·登基', tag:'權力', tagType:'power',
+      excerpt:'先帝身子一日日衰毀下去，聶琰當此憂患之時，非但沒有什麼孝悌之意，反而成日家飲酒作樂，十一二歲的孩子，就忙著調弄宮女太監。',
+      note:'憲宗聶瑛英年早逝，太子聶琰登基。主少國疑，聶震以攝政王之名入主朝政，挾天子以令諸侯。謝太后柔弱無力，朝政大權盡入聶震之手。聶琰進一步放縱自己的「荒淫」之名——他需要時間，需要聶震徹底輕視他。'
+    },
+    {
+      year:'登基初', title:'太子少傅·手把手', tag:'愛戀', tagType:'love',
+      excerpt:'聶震手把手教年幼的聶琰寫字，甚是親善。至今叔姪二人都是一手清麗的瘦金體，瞧上去如出一轍。',
+      note:'在權力鬥爭之外，這是兩個人最親密的時光。聶震教聶琰寫字、讀兵書、騎馬射箭。兩人的瘦金體如出一轍——字跡的相似成為全書最溫柔的暗喻：他們本質上是如此相似的人，被同樣的筆鋒塑造。'
+    },
+    {
+      year:'每年冬日', title:'霜雪尊台', tag:'悲慟', tagType:'grief',
+      excerpt:'玄衣素冠的少年皇帝獨據高臺之前，靜靜凝視著皇陵方向。潑天風雪就這麼直直灌在他臉上、身上，他卻毫無避雪的意思——他已經這樣站了整整兩個時辰。',
+      note:'故事開篇的場景。聶琰每年在先帝忌辰登尊台拜祭，在風雪中一站就是兩個時辰——這是全書中唯一能看到真實的他、卸下偽裝的時刻。他對亡父的思念是真，對江山淪喪的無力感也是真。風雪中的沉默，是聶琰唯一的真誠。'
+    },
+    {
+      year:'一年多前', title:'白雲庵密會', tag:'背叛', tagType:'betrayal',
+      excerpt:'「佛祖在上，求您保佑我家琰郎，重振朝綱，一洗乾坤。若有災難凶險，信女願以身相代、一力承擔。」這聲音極為嬌嫩，在十二分的溫柔之中，又帶著三分堅定和韌性。',
+      note:'聶琰與梅韻白在白雲庵私會。梅韻白容貌肖似聶震——「她笑起來像你」。聶琰在她身上尋找著無法繼續的愛。那些嬌羞、溫柔、祈禱，每一句話都是聶震教她的台詞。這是雙重背叛：梅韻白的偽裝，和聶震在背後操控一切。'
+    },
+    {
+      year:'同日', title:'真相曝光', tag:'背叛', tagType:'betrayal',
+      excerpt:'「這小皇帝真是個廢物。」口氣輕快，帶著些許不屑。聶琰覺得耳邊嗡嗡地響，一身都麻木僵硬著。他很怕自己就此倒下，只能用手死死抓住那芭蕉樹的枝幹。',
+      note:'聶琰無意中聽到梅韻白與庵主圓和的對話——所有的嬌羞、溫柔、情深義重都是演出來的。「那小皇帝真是個廢物」這句話，成為聶琰一生最痛的刺傷。他大病一場，從此對聶震的心徹底死了。這也是全書情感曲線的最低點之一。'
+    },
+    {
+      year:'謀劃中', title:'畫舫密議', tag:'權力', tagType:'power',
+      excerpt:'曹瑞認得分明——居然是太后之父謝太師、御史中丞方林，還有金刀軍副將杜海箬，一起對著他微笑招呼。畫舫輕輕一搖，卻是白大官自己掌梢，划向了湖心。',
+      note:'聶琰所謂的「逛窯子」，其實是在相公館「四時如畫」的畫舫上密會心腹大臣，暗中組織倒聶震的力量。每次完畢都在身上澆酒、讓相公館的少年在脖子上留下吻痕——完美維持著好色昏君的人設。曹瑞第一次參加時，驚喜交加。'
+    },
+    {
+      year:'政變前夜', title:'金盤人頭', tag:'死亡', tagType:'death',
+      excerpt:'大蓋齊齊掀開，盤中是兩顆人頭！一人是當初送給他宵禁令牌的侍衛統領文入海，另一人卻是昨日奉他旨意回白雲庵尋找令牌的侍從！',
+      note:'聶震對聶琰最殘酷的震懾。他把聶琰心腹的頭顱盛在金盤中端到皇帝面前。更慘烈的在後面：所有參與畫舫密議的大臣，都在同一夜被殺——多年苦心經營毀於一旦。金盤後來在角色逆轉時被聶琰用來盛聶浩的頭骨酒碗回敬聶震，成為權力反轉的標誌。'
+    },
+    {
+      year:'大婚前', title:'送走小喬', tag:'愛戀', tagType:'love',
+      excerpt:'「小喬，我要扔掉的東西，再粘扯也沒用的……你乖乖去吧，忘了皇宮裡的事情，好生伺候英王。」',
+      note:'聶琰知道喬引桐留在身邊只會被聶震害死，忍痛將他送走。表面上說得冷酷無情——「我要扔掉的東西」，實際上是想讓喬引桐遠離權力漩渦的中心、保住性命。可惜這個心思喬引桐至死沒有明白，他只聽到了「扔掉」兩個字。這是最悲哀的善意：為了保護一個人而推開他，卻被當成了拋棄。'
+    },
+    {
+      year:'出宮當日', title:'銅簪自殺', tag:'死亡', tagType:'death',
+      excerpt:'喬引桐神情十分平靜，闔著雙目，看上去只是睡著的樣子，嘴角甚至像是帶著一點笑意，可大紅的宮衣微微敞開著，露出慘白如雪的胸膛——心口上正正插著一隻銅簪。',
+      note:'全書最讓人心碎的場景。喬引桐在花轎中用銅簪刺穿心臟，以最決絕的方式表達了「除了陛下，誰也不要」的忠誠。那支銅簪本是聶震送給聶琰的定情信物，聶琰轉送給了他。一支簪子，牽連了三個人的愛與妒與死——聶震後來對聶琰說：「竟然把我給你的東西送給喬引桐。你說，我該不該殺了他。」'
+    },
+    {
+      year:'同夜', title:'金殿之夜', tag:'仇恨', tagType:'hatred',
+      excerpt:'沒有任何撫慰和前戲，聶震狠狠制服住了聶琰不住踢動的腿，幾乎把他整個人都彎折打開到了骨骼扭曲的程度，就這麼毫不猶豫地將怒漲的分身刺入了小皇帝的後庭。',
+      note:'全書暴力與性張力的極致。畫舫密議暴露後，聶震在空曠的大殿上重傷並強暴了聶琰。殿上的鎏金五爪金龍倒影投在聶琰身上——「猶如要把他活活吞噬下去。」權力與暴力的結合讓這段關係沉入最黑暗的深淵。兩人的舊情在這裡被徹底擊碎，從此再無回頭路。'
+    },
+    {
+      year:'秋日', title:'秋狩政變', tag:'權力', tagType:'power',
+      excerpt:'他忽然微一側身，滿月般的弓箭一鬆，帶著尖銳凌厲的風聲，筆直射向近在數尺之外的攝政王。勢大弓急，一箭穿胸而過。「我出手了，英王。」',
+      note:'全書最震撼的轉折。牧雲草原上，聶琰在所有人的注視下將本該射向白鹿的箭轉向了攝政王。這一箭匯聚了十年的隱忍、屈辱和恨意。楊弩臨陣倒戈、梅易鶴調動大軍——聶琰籌劃已久的政變終於發動。他隨即又取一箭射中白鹿咽喉，對所有人宣告：這才是真正的「秋狩」。'
+    },
+    {
+      year:'政變後', title:'角色逆轉·鄭麗妃', tag:'權力', tagType:'power',
+      excerpt:'「從此，你就是我的人了。」他剛硬的手狠狠攫住聶震瘦削軟弱的身子，笑吟吟親了親前攝政王慘白的嘴唇：「日後，我們雙棲雙宿，一定纏綿得緊。」',
+      note:'權力天平徹底翻轉。聶震沒有死，被廢去武功，接入宮中，賜姓為「鄭」，冊封為「麗妃」。從權傾天下的攝政王變成低三下四的天子小妾。聶琰用聶震當年的方式回擊——這個身份背後既有復仇的快意，也有絕望的告白：他學到的關於「愛」的語法，只有聶震教他的這一套。'
+    },
+    {
+      year:'同年初春', title:'一月之約', tag:'愛戀', tagType:'love',
+      excerpt:'「我要和你快活一陣子……我們從未真正快活過，可我就得殺了你，怎麼甘心。」聶震心下一顫，隱約明白了他的意思。',
+      note:'聶琰提出一個荒誕的約定：過一個月真正的溫柔日子，然後公平決鬥，勝者生，敗者死。這一個月裡聶琰傾盡柔情——為聶震折雨霖鈴花枝、收集兵書孤本、在沙盤上推演兵法。聶震則在被廢武功、身為階下囚的狀態中，第一次體驗到被毫無保留地愛著的感覺。這是全書最甜蜜也最絕望的段落。'
+    },
+    {
+      year:'一月期滿', title:'毒針試探', tag:'背叛', tagType:'betrayal',
+      excerpt:'「若非如此，怎麼試得出……你的真心。原來，無論我如何對你，你一有機會，定會殺我。」',
+      note:'聶琰派薛太醫假扮聶浩餘黨，將「淬毒」的小針交給聶震。他故意裝睡——聶震捏著毒針遲疑良久不忍下手，卻不慎失手讓針掉落正扎在聶琰手上。毒針是假的。這個試探暴露了兩人關係最深的悲劇：即使在一月之約的溫柔中，他們誰也無法真正信任對方。'
+    },
+    {
+      year:'一月之後', title:'牽機之毒·假死', tag:'死亡', tagType:'death',
+      excerpt:'藥名牽機，發作起來當真是肝腸摧折……不知道過了多久，聶震的掙扎停止了。曹瑞默默上前，擦乾淨他雙目、口鼻、耳朵流出的鮮血。可怎麼也抹不平聶震嘴角那絲笑意。',
+      note:'聶琰最終下令賜死聶震，賜以牽機藥。聶震臨死前將珍藏的紅葉一張張燒掉——「桃李春風一杯酒，江湖夜雨十年燈」那片粘在他嘴角，成為遺容。但後來挖開墳墓，棺中空空如也：牽機藥是假的，薛太醫救了他。聶琰看到空棺的那一刻，百感交集。'
+    },
+    {
+      year:'武威元年秋', title:'楊弩西征', tag:'權力', tagType:'power',
+      excerpt:'「你要我為君一擊，鵬摶九天，我一定做到。」他眼中光芒明亮璀璨，不知道想到什麼，竟然十分快活似的，又是風神激揚的模樣。',
+      note:'聶震逃走後，聶琰專注於國事。楊弩率大軍西出陽關，與都海汗國展開驚天動地的大戰。臨行前他匆匆吻了聶琰的嘴唇——那是他第一次也是最後一次說出自己的感情。他在心裡對自己說：無論勝負，不再回來。這個承諾最終以最慘烈的方式實現。'
+    },
+    {
+      year:'武威二年秋', title:'人頭歸京', tag:'悲慟', tagType:'grief',
+      excerpt:'「元帥說，只可惜此生不能再見陛下，所以要副帥割下他人頭來見陛下，也算是他親身回京覆命了。至於屍身，就當為陛下永鎮西疆，萬世不辭！」',
+      note:'楊弩在古爾班通古特沙漠中了埋伏，重傷戰死。遺言是割下自己的人頭送回京師——「也算是親身回京覆命了」。他以最慘烈的方式完成了對聶琰最後的告白。遺書是一塊殘破的戰袍，以血寫就：「國恥未雪，何由成名。神鷹夢澤，不顧鴟鳶。為君一擊，鵬摶九天。」聶琰看到時，當場嘔血。'
+    },
+    {
+      year:'武威二年冬', title:'御駕親征', tag:'悲慟', tagType:'grief',
+      excerpt:'「朕不過是想親手殺死阿那瓌，把他的頭送到楊弩靈前。阿飆，別想太多，好好鎮守大營。」',
+      note:'楊弩之死讓聶琰徹底陷入瘋狂。不顧群臣死諫，親率三千精銳穿越大沙漠追殺阿那瓌可汗。也許他已不想活——欠楊弩的必須用自己的命去還。這一戰既是為國雪恥，也是一場變相的自殺。當他帶著阿那瓌的人頭回來時，說了句「口渴」，嘔出的卻是鮮血。'
+    },
+    {
+      year:'武威三年', title:'垂死軍營', tag:'悲慟', tagType:'grief',
+      excerpt:'聶琰就這麼勉強挨到營門，飛舞的雪花很快粘到他的鬢髮、眉梢、臉頰。「這雪下得，可真像牧雲草原的冬天。」',
+      note:'御駕親征歸途中聶琰舊傷復發，傷口感染，已至彌留。他在帳外看雪，喃喃說像牧雲草原的冬天——那是他射落聶震的地方，也是一生最輝煌也最痛苦的記憶。他讓曹瑞吹奏當年的《青竹調》，笛聲中安靜地停止了呼吸。曹瑞試了試鼻息——觸手一片冰涼。'
+    },
+    {
+      year:'同夜', title:'天清絕壁', tag:'重生', tagType:'rebirth',
+      excerpt:'聶震雙手扣成虎爪形狀，每一下都深深抓入岩石，在冰雪皚皚的萬仞絕壁之間艱難地爬行。所過之處，留下兩行淡淡的血痕。',
+      note:'聶震在聶琰「死後」趕到軍營，帶著從陰山絕嶺採來的璇璣草。他抱著瀕死的聶琰攀上萬丈冰崖天清絕壁，兩根手指凍傷見骨，終於在山頂的北斗寒泉中救活了聶琰。途中他不停自言自語：「小琰，找到北斗神泉治好你，我們去隱居吧，好不好？不說話？不說話就是答應了？」'
+    },
+    {
+      year:'此後經年', title:'歸隱山林', tag:'重生', tagType:'rebirth',
+      excerpt:'「你不是說，總要有我親筆的東西在，多少才安心麼？所以我便到處寫滿字，這可安心了？」聶琰靜靜凝視他良久，眼中猶如星光瀲漣，嘴角一彎，燦然微笑起來。',
+      note:'兩人最終在隴上紅葉最美的山中結廬而居。聶琰不再過問政事，朝中已傳「琰帝駕崩」，聶儀登基為明正皇帝。失去了帝位和權力，卻找回了彼此。一天清晨聶琰醒來，發現滿院子的楓樹上都掛滿了寫著詩句的紅葉——那是聶震徹夜寫下的。兩人並肩坐在紅葉樹上，風過處，每片葉子都在替他們說愛。'
+    }
+  ];
+
+  var track = document.getElementById('timelineTrack');
+  var overlay = document.getElementById('detailOverlay');
+  var activeIndex = -1;
+
+  var tagColorMap = {
+    'love': 'love', 'power': 'power', 'hatred': 'hatred',
+    'betrayal': 'betrayal', 'grief': 'grief', 'death': 'death', 'rebirth': 'rebirth'
+  };
+
+  events.forEach(function(ev, i) {
+    var emotionClass = ev.tagType || 'power';
+    var group = document.createElement('div');
+    group.className = 'event-group';
+    group.setAttribute('data-index', String(i));
+    group.innerHTML =
+      '<div class="event-label"><div class="event-year">' + ev.year + '</div><div class="event-title">' + ev.title + '</div></div>' +
+      '<div class="event-dot-wrap"><div class="event-dot-outer ' + emotionClass + '"></div><div class="event-dot-inner ' + emotionClass + '"></div></div>';
+    group.addEventListener('click', function() { openDetail(i); });
+    track.appendChild(group);
+  });
+
+  function openDetail(i) {
+    var ev = events[i];
+    document.getElementById('detailYear').textContent = ev.year;
+    document.getElementById('detailTitle').textContent = ev.title;
+    document.getElementById('detailTag').textContent = ev.tag;
+    var badge = document.getElementById('detailTag');
+    badge.textContent = ev.tag;
+    badge.style.borderColor = 'var(--' + (ev.tagType || 'power') + ')';
+    badge.style.color = 'var(--' + (ev.tagType || 'power') + ')';
+    document.getElementById('detailExcerpt').textContent = ev.excerpt;
+    document.getElementById('detailNote').textContent = ev.note;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    var allGroups = document.querySelectorAll('.event-group');
+    allGroups.forEach(function(g) { g.classList.remove('active'); });
+    allGroups[i].classList.add('active');
+    activeIndex = i;
+    allGroups[i].scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' });
+  }
+
+  window.closeDetail = function() {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    document.querySelectorAll('.event-group').forEach(function(g) { g.classList.remove('active'); });
+    activeIndex = -1;
+  };
+
+  window.scrollTimeline = function(dir) {
+    document.getElementById('timelineScroll').scrollBy({ left: dir * 340, behavior: 'smooth' });
+  };
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeDetail();
+    if (!overlay.classList.contains('open')) return;
+    if (e.key === 'ArrowRight' && activeIndex < events.length - 1) openDetail(activeIndex + 1);
+    if (e.key === 'ArrowLeft' && activeIndex > 0) openDetail(activeIndex - 1);
+  });
+
+  // Floating leaves
+  var leavesContainer = document.getElementById('leaves');
+  function createLeaf() {
+    var leaf = document.createElement('div');
+    leaf.className = 'leaf';
+    leaf.style.left = (Math.random() * 95) + '%';
+    leaf.style.animationDuration = (8 + Math.random() * 14) + 's';
+    leaf.style.animationDelay = (Math.random() * 10) + 's';
+    leaf.style.transform = 'scale(' + (0.4 + Math.random() * 0.8) + ') rotate(' + (Math.random() * 360) + 'deg)';
+    leavesContainer.appendChild(leaf);
+    setTimeout(function() { leaf.remove(); }, 24000);
+  }
+  for (var i = 0; i < 12; i++) { setTimeout(createLeaf, i * 1800); }
+  setInterval(createLeaf, 3000);
+
+  // Snowflakes
+  var snowContainer = document.getElementById('snowflakes');
+  function createSnowflake() {
+    var flake = document.createElement('div');
+    flake.className = 'snowflake';
+    var size = 3 + Math.random() * 7;
+    flake.style.width = size + 'px';
+    flake.style.height = size + 'px';
+    flake.style.left = (Math.random() * 98) + '%';
+    flake.style.animationDuration = (10 + Math.random() * 20) + 's';
+    flake.style.animationDelay = (Math.random() * 15) + 's';
+    flake.style.opacity = (0.3 + Math.random() * 0.5);
+    snowContainer.appendChild(flake);
+    setTimeout(function() { flake.remove(); }, 35000);
+  }
+  for (var j = 0; j < 30; j++) { setTimeout(createSnowflake, j * 600); }
+  setInterval(createSnowflake, 1200);
+
+  // Welcome modal
+  window.closeWelcome = function() {
+    document.getElementById('welcomeOverlay').classList.add('hidden');
+  };
+
+  // Music autoplay
+  var bgm = document.getElementById('bgm');
+  var musicBtn = document.getElementById('musicBtn');
+  var musicPlaying = false;
+
+  function tryAutoplay() {
+    bgm.play().then(function() {
+      musicPlaying = true;
+      musicBtn.classList.remove('paused');
+      musicBtn.classList.add('playing');
+      musicBtn.innerHTML = '&#9834;';
+    }).catch(function() {});
+  }
+
+  window.toggleMusic = function() {
+    if (musicPlaying) {
+      bgm.pause();
+      musicPlaying = false;
+      musicBtn.classList.remove('playing');
+      musicBtn.classList.add('paused');
+      musicBtn.innerHTML = '&#9834;';
+    } else {
+      bgm.play().then(function() {
+        musicPlaying = true;
+        musicBtn.classList.remove('paused');
+        musicBtn.classList.add('playing');
+        musicBtn.innerHTML = '&#9834;';
+      }).catch(function(){});
+    }
+  };
+
+  // Try autoplay on load
+  tryAutoplay();
+  // Also try on first user interaction (browsers that block autoplay)
+  document.addEventListener('click', function once() {
+    if (!musicPlaying) tryAutoplay();
+  }, { once: true });
+})();
+</script>
+</body>
+</html>
